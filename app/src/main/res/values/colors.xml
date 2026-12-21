@@ -11,5 +11,6 @@
     <color name="text_secondary">#6E6678</color>
     <color name="success_green">#2E7D32</color>
     <color name="warning_orange">#C7511F</color>
+    <color name="toss_blue">#0064FF</color>
     <color name="ic_launcher_background">#E1306C</color>
 </resources>

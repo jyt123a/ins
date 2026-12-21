@@ -26,12 +26,35 @@ object AppPrefs {
     const val KEY_MONITORING = "monitoring"
     const val KEY_HISTORY = "history_json"
 
+    /** 저금통 잔액(원 단위, 넣기/꺼내기로 늘고 줄어든다) */
+    const val KEY_PIGGY_BALANCE = "piggy_balance_won"
+
+    /** 지금까지 저금통에서 꺼낸 총액(원 단위) */
+    const val KEY_TOTAL_WITHDRAWN = "total_withdrawn_won"
+
+    /** 토스 송금용 저장 계좌 */
+    const val KEY_ACCOUNT_BANK = "account_bank"
+    const val KEY_ACCOUNT_NUMBER = "account_number"
+
     fun get(ctx: Context): SharedPreferences =
         ctx.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun minutes(p: SharedPreferences): Int = p.getInt(KEY_MINUTES, 1).coerceAtLeast(1)
 
     fun price(p: SharedPreferences): Int = p.getInt(KEY_PRICE, 100).coerceAtLeast(0)
+
+    /** 저금통 잔액(원) */
+    fun piggyBalance(p: SharedPreferences): Long = p.getLong(KEY_PIGGY_BALANCE, 0L).coerceAtLeast(0L)
+
+    /** 지금까지 저금통에 넣은 총액(원) — 미정산에서 옮긴 금액 + 직접 넣은 금액 */
+    fun totalDeposited(p: SharedPreferences): Long = p.getLong(KEY_SETTLED_TOTAL, 0L).coerceAtLeast(0L)
+
+    /** 지금까지 저금통에서 꺼낸 총액(원) */
+    fun totalWithdrawn(p: SharedPreferences): Long = p.getLong(KEY_TOTAL_WITHDRAWN, 0L).coerceAtLeast(0L)
+
+    fun accountBank(p: SharedPreferences): String = p.getString(KEY_ACCOUNT_BANK, "") ?: ""
+
+    fun accountNumber(p: SharedPreferences): String = p.getString(KEY_ACCOUNT_NUMBER, "") ?: ""
 
     /**
      * 1초당 적립 금액(1000분의 1원 단위).

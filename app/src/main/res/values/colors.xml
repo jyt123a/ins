@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="insta_pink">#E1306C</color>
+    <color name="insta_pink_dark">#B8255A</color>
+    <color name="insta_purple">#833AB4</color>
+    <color name="insta_orange">#F77737</color>
+    <color name="insta_soft_bg">#FFF0F5</color>
+    <color name="bg">#F7F5F8</color>
+    <color name="card_stroke">#ECE6EE</color>
+    <color name="text_primary">#1F1B24</color>
+    <color name="text_secondary">#6E6678</color>
+    <color name="success_green">#2E7D32</color>
+    <color name="warning_orange">#C7511F</color>
+    <color name="ic_launcher_background">#E1306C</color>
+</resources>
